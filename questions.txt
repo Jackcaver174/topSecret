@@ -1,0 +1,3 @@
+1. should I throw an error in FlipperFilter if no axes is set? or should it acts like identity
+2. ako testovat loaders? iba tak ze ked je to format, ktory podporujem, alebo e ci ten subor exsituje? lebo spravnost loadovania moc neotestujem
+3. ako otestovať converter? mat nejake male obrazky a predm ulozeny spravny vystup?
