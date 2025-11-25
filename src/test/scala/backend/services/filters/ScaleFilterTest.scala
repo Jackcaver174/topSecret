@@ -1,7 +1,7 @@
 package backend.services.filters
 
 import backend.models.AsciiImage
-import backend.services.filters.ScaleFilter
+import backend.services.filters.ascii.ScaleFilter
 import org.scalatest.funsuite.AnyFunSuite
 
 class ScaleFilterTest extends AnyFunSuite {

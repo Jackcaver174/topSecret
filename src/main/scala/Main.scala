@@ -1,5 +1,6 @@
-import backend.services.ascii_converter.AsciiConverter
-import frontend.api.{UIImageDumper, UIImageLoader, ArgumentParser}
+import backend.services.convertor.greyScaleToAscii.GreyScaleToAsciiConvertor
+import backend.services.convertor.rgbToGreyScale.StandardRGBToGreyScaleConvertor
+import frontend.api.{ArgumentParser, UIImageDumper, UIImageLoader}
 
 @main
 def main(args: String*): Unit = {
@@ -12,10 +13,12 @@ def main(args: String*): Unit = {
 
   val config = ArgumentParser.parseArgs(args)
   val image =  UIImageLoader.loadImage(config)
-  var asciiImage = AsciiConverter.convert(image, config.table)
+  
+  val greyScaleImage = StandardRGBToGreyScaleConvertor.convert(image)
+  var asciiImage = new GreyScaleToAsciiConvertor(config.table).convert(greyScaleImage)
 
   // 4. Apply filters
-  for (filter <- config.filters) {
+  for (filter <- config.asciiFilters) {
     asciiImage = filter.apply(asciiImage)
   }
 

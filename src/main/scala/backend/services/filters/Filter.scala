@@ -1,7 +1,8 @@
 package backend.services.filters
 
-import backend.models.AsciiImage
+import backend.models.image.{AbstractImage, PixelImage}
+import backend.models.pixel.AsciiPixel
 
-trait Filter {
-  def apply(image: AsciiImage): AsciiImage
+trait Filter[I] {
+  def apply(image: I): I
 }

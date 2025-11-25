@@ -1,4 +1,4 @@
-package backend.models
+package backend.models.image
 
 abstract class AbstractImage {
   val width: Int

@@ -1,7 +1,7 @@
 package backend.services.loader
 
-import backend.models.Image
+import backend.models.image.AbstractImage
 
 trait ImageLoader[Source] {
-  def loadImage(source: Source): Image
+  def loadImage(source: Source): AbstractImage
 }

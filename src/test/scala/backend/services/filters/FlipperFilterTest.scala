@@ -1,7 +1,7 @@
 package backend.services.filters
 
 import backend.models.AsciiImage
-import backend.services.filters.FlipperFilter
+import backend.services.filters.ascii.FlipperFilter
 import org.scalatest.funsuite.AnyFunSuite
 
 class FlipperFilterTest extends AnyFunSuite {

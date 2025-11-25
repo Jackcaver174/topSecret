@@ -1,21 +1,23 @@
 package frontend.api
 
-import backend.models.{AsciiImage, Config}
+import backend.models.image.PixelImage
+import backend.models.pixel.AsciiPixel
+import backend.models.Config
 
 import java.io.PrintWriter
 
 object UIImageDumper {
-  def dumpImage(image: AsciiImage, config: Config): Unit = {
-    val ascii: String = image.characters.map(_.mkString).mkString("\n")
+  def dumpImage(image: PixelImage[AsciiPixel], config: Config): Unit = {
+    val ascii: String =
+      image.pixels
+        .map(row => row.map(_.char).mkString)
+        .mkString("\n")
 
     if (config.output_to_console) {
       print(ascii)
     }
 
-
-    println(s"Output file: ${config.output}")
     if (config.output != "") {
-      println("som tu")
       new PrintWriter(config.output) { write(ascii); close() }
     }
   }

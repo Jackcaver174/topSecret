@@ -1,8 +1,9 @@
 package backend.services.loader
 
-import backend.models.Image
+import backend.models.image.AbstractImage
+
 import java.io.File
 
 trait FileImageLoader extends ImageLoader[File] {
-  def loadImage(file: File): Image
+  def loadImage(file: File): AbstractImage
 }
