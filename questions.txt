@@ -1,8 +1,11 @@
-1. should I throw an error in FlipperFilter if no axes is set? or should it acts like identity
-2. ako testovat loaders? iba tak ze ked je to format, ktory podporujem, alebo e ci ten subor exsituje? lebo spravnost loadovania moc neotestujem
-3. ako otestovať converter? mat nejake male obrazky a predm ulozeny spravny vystup?
-4. hodnotit celkovo strukturu a rozdelenie
-5. treba dorobit tables
-
+Viem, ze mi chyba
 1. nepodporujem relative paths
 2. podpora non linear tranformation
+3. parser nie je idealny
+4. komentare
+
+otazky
+1. sluzby, ktore mam v UI maju byt v UI? napr apply filter. Ja to berem tak, ze vlastne iba volam API v serii
+2. ma byt convertor aj z ascii do stringu? nieco sa pise aj na courses, ale z toho mi nevyplyva, ze to ma byt samostatny convertor
+3. ConvertBufferedImageToRGBImage, UI ci backend?
+4. ImageLoader ma generika source, ak to nema mat ako inak? neviem ako ma vyzerat potom ten strom dedenia

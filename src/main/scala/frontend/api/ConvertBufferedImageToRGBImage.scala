@@ -5,7 +5,7 @@ import backend.models.pixel.RGBPixel
 
 import java.awt.image.BufferedImage
 
-object ConvertBufferedImageToImage {
+object ConvertBufferedImageToRGBImage {
   def convert(buffered: BufferedImage): PixelImage[RGBPixel] = {
     val height = buffered.getHeight
     val width = buffered.getWidth
