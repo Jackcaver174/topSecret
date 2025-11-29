@@ -9,3 +9,21 @@ otazky
 2. ma byt convertor aj z ascii do stringu? nieco sa pise aj na courses, ale z toho mi nevyplyva, ze to ma byt samostatny convertor
 3. ConvertBufferedImageToRGBImage, UI ci backend?
 4. ImageLoader ma generika source, ak to nema mat ako inak? neviem ako ma vyzerat potom ten strom dedenia
+
+Odpovede
+1. main -> facade
+2. exporter prekopat podla cvik
+3. uiimageloader ma iba zvolit loader, .loadimage funckia ma volat nieco ine
+4. loadimage bude mat ten paramater v triede
+5. RGBPixel GS require 255
+
+TODO
+1. exporter ma prijmat iba string. Prevod z ascii image na string ma robit facade
+2. dorobit parser, rozdelit na mini argumenty a validatory
+3. maybe custom exceptions 
+
+1. oop semestralka
+2. kom semestralka
+3. php ulohy
+4. pst uloha
+5. pst predtermin

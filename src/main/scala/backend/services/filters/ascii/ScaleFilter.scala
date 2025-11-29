@@ -4,13 +4,13 @@ import backend.models.image.PixelImage
 import backend.models.pixel.AsciiPixel
 import backend.services.filters.Filter
 
-class ScaleFilter private (val factor: Double) extends Filter[PixelImage[AsciiPixel]] {
+case class ScaleFilter (factor: Double = 1) extends AsciiFilter {
 
   require(factor > 0, "Scale factor must be positive")
 
   def withFactor(newFactor: Double): ScaleFilter = {
     require(newFactor > 0, "Scale factor must be positive")
-    new ScaleFilter(newFactor)
+    ScaleFilter(newFactor)
   }
 
   override def apply(image: PixelImage[AsciiPixel]): PixelImage[AsciiPixel] = {
@@ -30,8 +30,4 @@ class ScaleFilter private (val factor: Double) extends Filter[PixelImage[AsciiPi
 
     PixelImage[AsciiPixel](width = newW, height = newH, pixels = scaled)
   }
-}
-
-object ScaleFilter {
-  def apply(factor: Double = 1.0): ScaleFilter = new ScaleFilter(factor)
 }

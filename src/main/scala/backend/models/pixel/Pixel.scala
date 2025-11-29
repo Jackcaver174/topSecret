@@ -1,6 +1,3 @@
 package backend.models.pixel
 
-/*
-  TODO
- */
-abstract class Pixel
+trait Pixel

@@ -4,10 +4,10 @@ import backend.models.image.PixelImage
 import backend.models.pixel.AsciiPixel
 import backend.services.filters.Filter
 
-class FontAspectRatioFilter private (x: Int = 1, y: Int = 1) extends Filter[PixelImage[AsciiPixel]] {
+case class FontAspectRatioFilter (x: Int = 1, y: Int = 1) extends AsciiFilter {
 
-  def withX(loadedX: Int): FontAspectRatioFilter = new FontAspectRatioFilter(loadedX, y)
-  def withY(loadedY: Int): FontAspectRatioFilter = new FontAspectRatioFilter(x, loadedY)
+  def withX(loadedX: Int): FontAspectRatioFilter = FontAspectRatioFilter(loadedX, y)
+  def withY(loadedY: Int): FontAspectRatioFilter = FontAspectRatioFilter(x, loadedY)
 
   override def apply(image: PixelImage[AsciiPixel]): PixelImage[AsciiPixel] = {
     require(x > 0 && y > 0, "Font aspect ratio must be positive")
@@ -27,8 +27,4 @@ class FontAspectRatioFilter private (x: Int = 1, y: Int = 1) extends Filter[Pixe
 
     PixelImage[AsciiPixel](width = oldW, height = newH, pixels = newPixels)
   }
-}
-
-object FontAspectRatioFilter {
-  def apply(x: Int = 1, y: Int = 1): FontAspectRatioFilter = new FontAspectRatioFilter(x, y)
 }
