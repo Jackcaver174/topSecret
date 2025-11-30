@@ -1,20 +1,25 @@
 package backend.models.table.nonlinear
 
 import backend.models.table.Table
-import backend.models.table.linear.LinearTable
 
-trait NonLinearTable extends Table {
+abstract class NonLinearTable(val map: Map[Char, Int]) extends Table {
+  require(map.nonEmpty, "Map cannot be empty")
+  private val total = map.values.sum
 
-  val map: Map[Char, Int]
-
-  // Flatten the weighted map into a string, then reuse LinearTable logic
-  lazy val characters: String = map.toSeq.flatMap { case (c, weight) =>
-    Seq.fill(weight)(c)
-  }.mkString
-
-  private val linear = new LinearTable {
-    override val characters: String = NonLinearTable.this.characters
+  private val thresholds: Seq[(Char, Int)] = {
+    var acc = 0.0
+    map.toSeq.map { case (c, weight) =>
+      acc += weight / total.toDouble * 256
+      (c, math.min(255, math.ceil(acc).toInt - 1))
+    }
   }
 
-  override def toChar(number: Int): Char = linear.toChar(number)
+  override def toChar(number: Int): Char = {
+    if (number < 0 || number > 255)
+      throw new IllegalArgumentException("Number out of bounds")
+    thresholds.find { case (_, upper) => number <= upper } match {
+      case Some((c, _)) => c
+      case None => thresholds.last._1
+    }
+  }
 }

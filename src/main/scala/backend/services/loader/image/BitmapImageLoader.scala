@@ -2,7 +2,6 @@ package backend.services.loader.image
 
 import backend.models.image.PixelImage
 import backend.models.pixel.RGBPixel
-import backend.services.loader.image.FileImageLoader
 
 import java.io.File
 import javax.imageio.ImageIO

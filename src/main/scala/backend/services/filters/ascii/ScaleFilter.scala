@@ -2,7 +2,6 @@ package backend.services.filters.ascii
 
 import backend.models.image.PixelImage
 import backend.models.pixel.AsciiPixel
-import backend.services.filters.Filter
 
 case class ScaleFilter (factor: Double = 1) extends AsciiFilter {
 

@@ -1,8 +1,7 @@
 package backend.services.loader.image
 
-import backend.models.image.{AbstractImage, PixelImage}
+import backend.models.image.PixelImage
 import backend.models.pixel.RGBPixel
-import backend.services.loader.image.ImageLoader
 
 import java.awt.image.BufferedImage
 import java.io.File

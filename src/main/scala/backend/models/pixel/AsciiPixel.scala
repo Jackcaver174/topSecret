@@ -1,3 +1,3 @@
 package backend.models.pixel
 
-class AsciiPixel(val char: Char) extends Pixel
+case class AsciiPixel(char: Char) extends Pixel

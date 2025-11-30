@@ -1,12 +1,9 @@
 package backend.models
 
-import backend.models.image.PixelImage
-import backend.models.pixel.AsciiPixel
 import backend.models.table.linear.BourkeTable
 import backend.services.convertor.AsciiToStringImageConvertor
 import backend.services.convertor.greyScaleToAscii.GreyScaleToAsciiImageConvertor
 import backend.services.convertor.rgbToGreyScale.{AbstractRGBToGreyScaleImageConvertor, StandardRGBToGreyScaleImageConvertor}
-import backend.services.exporter.Exporter
 import backend.services.exporter.text.TextExporter
 import backend.services.filters.ascii.AsciiFilter
 import backend.services.loader.image.ImageLoader

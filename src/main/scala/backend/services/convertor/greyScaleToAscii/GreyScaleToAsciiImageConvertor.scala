@@ -1,6 +1,6 @@
 package backend.services.convertor.greyScaleToAscii
 
-import backend.models.image.{AbstractImage, PixelImage}
+import backend.models.image.PixelImage
 import backend.models.pixel.{AsciiPixel, GreyScalePixel}
 import backend.models.table.Table
 import backend.services.convertor.ImageConvertor

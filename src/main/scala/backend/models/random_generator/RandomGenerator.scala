@@ -1,5 +1,5 @@
 package backend.models.random_generator
 
-abstract class RandomGenerator(val seed: Long) {
+trait RandomGenerator {
   def randomNumber(from: Int, to: Int): Int
 }
